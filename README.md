@@ -104,8 +104,8 @@ about 1.6 times more likely to miss the appointment than a random one (precision
 The project uses [uv](https://docs.astral.sh/uv/) (install it from the linked page). Python 3.11 is installed by uv automatically.
 
 ```bash
-git clone <this repository>
-cd <repository folder>
+git clone https://github.com/Kseniia-Kud/medical-appointment-no-show.git
+cd medical-appointment-no-show
 uv sync
 ```
 
