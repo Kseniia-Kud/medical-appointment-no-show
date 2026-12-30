@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: no-show-predictor
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: no-show-predictor
+  template:
+    metadata:
+      labels:
+        app: no-show-predictor
+    spec:
+      containers:
+        - name: no-show-predictor
+          image: no-show-predictor:1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 9696
+          resources:
+            requests:
+              memory: "512Mi"
+              cpu: "250m"
+            limits:
+              memory: "1Gi"
+              cpu: "1"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 9696
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 9696
+            initialDelaySeconds: 15
+            periodSeconds: 10
